@@ -11,6 +11,7 @@ var floating_time : float = 0.0
 
 func _ready() -> void:
 	EventBus.player_died.connect(_player_died)
+	EventBus.player_win.connect(_player_win)
 
 
 func _physics_process(delta: float) -> void:
@@ -50,3 +51,7 @@ func _physics_process(delta: float) -> void:
 
 func _player_died() -> void:
 	print("Dead")
+
+
+func _player_win() -> void:
+	print("Win")
