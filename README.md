@@ -21,19 +21,20 @@ retracted state in editor.
 - Spike mines have CollisionShape2D node only for visual debug.
 
 ## To Do
-- Add Ghost Spike
+- Create a test level for gameplay flow that includes all features.
 - Add water mechanic and interaction with water
 - Add Activator and trigger event mechanic
-- Create a test level for gameplay flow that includes all features.
 
 ### Main Character
 Simple mechanic and attributes. They have one life, just move and jump and
-a simple goal: reach the finish line in a level without dying.
+a simple goal: reach the finish line in a level without dying. Responsible for
+triggering the spikes and look for jump pad collision by using ray cast for collision
+consistency. 
 
 ### Level Structure
-Level geometry is made with tiles using TileMapLayer. This is for
-static geometry of the level. Other objects such as moving platforms are 
-placed manually into the level.
+LevelRoot (Node)  
+├─Features (TileMapLayer)  
+└─Static (TileMapLayer)  
 
 ### Spike Tiles and Entities
 The numbers represent type ID:  
@@ -42,6 +43,7 @@ The numbers represent type ID:
 3. Homing Spike
 4. "Spike" Mine
 5. Legged Spike
+6. Ghost Spike
 
 The numbers represent spike entities ID:
 (Based on scene collection's scene ID in the TileSet)  
@@ -51,6 +53,7 @@ The numbers represent spike entities ID:
 4. Homing Spike
 5. "Spike" Mine
 6. Legged Spike
+7. Ghost Spike
 
 ### Map Features
 - No slopes
@@ -115,7 +118,8 @@ homing spike and fixed detonation time (half a second, 5 beeps) and explode.
 
 Legged Spike: Proximity triggered sentient spike. Not smart enough to avoid obstacles. 
 Will drown to death, fall to their death and running into a wall. 
-Unable to jump because of the short legs. Follows player.  
+Unable to jump because of the short legs but has same jump height as player
+if they stand on jump pad. Follows player.  
 
 Ghost Spike: Proximity triggered floating spike. 
 Does not kill player but temporarily blinds them (and bonus jumpscare). Phase through

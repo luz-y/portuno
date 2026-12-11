@@ -4,6 +4,8 @@ const COYOTE_TIME = 0.05
 const SPEED = 300.0
 const JUMP_VELOCITY = -500.0
 
+## Y global position where player death is triggered.
+@export var fall_death_trigger : float = 2048.0
 var floating_time : float = 0.0
 @onready var sprite := $Sprite2D
 @onready var jump_pad_detector := $JumpPadDetector
@@ -15,6 +17,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if global_position.y >= fall_death_trigger:
+		EventBus.player_died.emit()
 	# Add the gravity. Clamp so it doesn't accelerate infinitely
 	if not is_on_floor():
 		if floating_time > 0.0:
