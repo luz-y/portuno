@@ -19,9 +19,12 @@ as they are meant to be placed on walls and ceiling.
 retracted state in editor.
 - Spike mines sprite is dark for temporary for audio placeholder.
 - Spike mines have CollisionShape2D node only for visual debug.
+- Main menu temporary lacks unlocked levels validation.
+- Loading screen shows up below the level UI for now.
 
 ## To Do
-- Create a test level for gameplay flow that includes all features.
+- Design the 3 levels. Learn to design a platformer level.
+- Add jump buffer
 - Add water mechanic and interaction with water
 - Add Activator and trigger event mechanic
 
@@ -33,8 +36,19 @@ consistency.
 
 ### Level Structure
 LevelRoot (Node)  
+├─Player (CharacterBody2D scene)  
 ├─Features (TileMapLayer)  
-└─Static (TileMapLayer)  
+├─Static (TileMapLayer)  
+└─UI (CanvasLayer)  
+
+### Game Flow
+Upon booting the game, retrieves the data. If the data does not exist then it
+will be created. Crashes when there is an error reading the save file. The main 
+menu is responsible for checking unlocked levels. The Game singleton track both 
+the active level and unlocked levels. UI simply use the singleton's methods. 
+The level will track the state and UI will listen on state changes and behave 
+accordingly. Both level scene and main menu will automatically unpause when 
+entering the tree. Finishing the level will automatically pause the game.
 
 ### Spike Tiles and Entities
 The numbers represent type ID:  
