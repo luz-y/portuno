@@ -11,6 +11,8 @@ script = ExtResource("1_mlyqq")
 
 [node name="Player" parent="." unique_id=300800492 instance=ExtResource("2_26co2")]
 
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=418515269]
+
 [node name="Features" type="TileMapLayer" parent="." unique_id=1492257392]
 tile_set = ExtResource("1_j2dni")
 physics_quadrant_size = 1
