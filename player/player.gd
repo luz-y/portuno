@@ -1,12 +1,12 @@
 extends CharacterBody2D
 
 const COYOTE_TIME = 0.05
+const JUMP_BUFFER_TIME = 0.05
 const SPEED = 300.0
 const JUMP_VELOCITY = -500.0
 
-## Y global position where player death is triggered.
-@export var fall_death_trigger : float = 2048.0
 var floating_time : float = 0.0
+var jump_buffer : float = 0.0
 @onready var sprite := $Sprite2D
 @onready var jump_pad_detector := $JumpPadDetector
 
@@ -17,8 +17,6 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if global_position.y >= fall_death_trigger:
-		EventBus.player_died.emit()
 	# Add the gravity. Clamp so it doesn't accelerate infinitely
 	if not is_on_floor():
 		if floating_time > 0.0:
@@ -31,10 +29,17 @@ func _physics_process(delta: float) -> void:
 		floating_time = COYOTE_TIME
 		sprite.frame = 0
 	
+	if jump_buffer > 0.0:
+		jump_buffer -= delta
+	
+	if Input.is_action_pressed("up"):
+		jump_buffer = JUMP_BUFFER_TIME
+	
 	# Handle jump. Ends coyote time instantly
-	if (Input.is_action_pressed("up") or jump_pad_detector.is_on_jump_pad) and floating_time > 0.0:
+	if (jump_buffer > 0.0 or jump_pad_detector.is_on_jump_pad) and floating_time > 0.0:
 		velocity.y = JUMP_VELOCITY * 1.5 if jump_pad_detector.is_on_jump_pad else JUMP_VELOCITY
 		floating_time = 0.0
+		jump_buffer = 0.0
 	
 	if Input.is_action_pressed("down"): # Fall from one way
 		# Can be used to fall through one tile gap easily.

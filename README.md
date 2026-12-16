@@ -24,7 +24,6 @@ retracted state in editor.
 
 ## To Do
 - Design the 3 levels. Learn to design a platformer level.
-- Add jump buffer
 - Add water mechanic and interaction with water
 - Add Activator and trigger event mechanic
 
