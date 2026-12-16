@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cqce8m73yqru5"]
+
+[ext_resource type="TileSet" uid="uid://dh447kvnvgxpx" path="res://lib/level_tile_set.tres" id="1_j2dni"]
+[ext_resource type="Script" uid="uid://c8wmrid56hx80" path="res://scenes/level_root/level_root.gd" id="1_mlyqq"]
+[ext_resource type="PackedScene" uid="uid://tsgemfv1mmop" path="res://player/player.tscn" id="2_26co2"]
+[ext_resource type="Script" uid="uid://bhy4slgg7ho0o" path="res://scenes/level_root/level_ui.gd" id="3_c3wcw"]
+[ext_resource type="PackedScene" uid="uid://cclurmsafhwfm" path="res://ui/pause_menu/pause_menu.tscn" id="4_oimdf"]
+
+[node name="LevelRoot" type="Node" unique_id=1927226693]
+script = ExtResource("1_mlyqq")
+
+[node name="Player" parent="." unique_id=300800492 instance=ExtResource("2_26co2")]
+
+[node name="Features" type="TileMapLayer" parent="." unique_id=1492257392]
+tile_set = ExtResource("1_j2dni")
+physics_quadrant_size = 1
+
+[node name="Static" type="TileMapLayer" parent="." unique_id=744588708]
+tile_set = ExtResource("1_j2dni")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1146309364]
+script = ExtResource("3_c3wcw")
+
+[node name="PauseMenu" parent="UI" unique_id=1195276435 instance=ExtResource("4_oimdf")]
+visible = false
+
+[connection signal="state_changed" from="." to="UI" method="_on_level_root_state_changed"]
