@@ -23,7 +23,7 @@ retracted state in editor.
 - Loading screen shows up below the level UI for now.
 
 ## To Do
-- Design the 3 levels. Learn to design a platformer level.
+- Polish main menu
 - Add water mechanic and interaction with water
 - Add Activator and trigger event mechanic
 
