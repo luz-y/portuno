@@ -29,4 +29,7 @@ collision_mask = 8
 position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_nijxi")
 
+[node name="Timer" type="Timer" parent="." unique_id=872595635]
+
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered" unbinds=1]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
