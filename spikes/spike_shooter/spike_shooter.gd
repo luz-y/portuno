@@ -17,9 +17,10 @@ var tick_left : int
 
 func _ready() -> void:
 	GlobalTimer.timeout.connect(_tick)
+	tick_left = fire_delay
 	
 	if shoot_on_ready:
-		_shoot()
+		_shoot.call_deferred()
 
 
 func _tick() -> void:
