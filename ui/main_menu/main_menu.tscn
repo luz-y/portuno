@@ -6,6 +6,9 @@
 font_size = 32
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_ko55b"]
+font_color = Color(0, 0, 0, 1)
+
 [node name="MainMenu" type="Control" unique_id=958507708]
 layout_mode = 3
 anchors_preset = 15
@@ -69,6 +72,39 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Close"
 
+[node name="ResetWindow" type="VBoxContainer" parent="." unique_id=218648707]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ResetWindow" unique_id=1286714111]
+layout_mode = 2
+text = "Game need to restart after reset.
+Open the game again after this exits."
+label_settings = SubResource("LabelSettings_ko55b")
+
+[node name="Button" type="Button" parent="ResetWindow" unique_id=2131691313]
+layout_mode = 2
+text = "OK"
+
+[node name="Reset" type="Button" parent="." unique_id=100328162]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Reset Save Data"
+
 [connection signal="pressed" from="Main/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Main/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="LevelSelection/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="ResetWindow/Button" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Reset" to="." method="_on_reset_pressed"]

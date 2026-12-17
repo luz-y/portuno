@@ -4,6 +4,7 @@ var level_button := preload("uid://64gpfxi1rg73")
 @onready var main := $Main
 @onready var level_selection := $LevelSelection
 @onready var level_grid := $LevelSelection/ScrollContainer/GridContainer
+@onready var reset_window := $ResetWindow
 
 
 func _enter_tree() -> void:
@@ -37,3 +38,15 @@ func _on_quit_pressed() -> void:
 func _on_close_pressed() -> void:
 	level_selection.hide()
 	main.show()
+
+
+func _on_reset_pressed() -> void:
+	Game.reset_progress()
+	
+	for node in get_children():
+		if node == reset_window:
+			continue
+		if node is CanvasItem:
+			node.hide()
+	
+	reset_window.show()
