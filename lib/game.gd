@@ -140,6 +140,21 @@ func next_level() -> void:
 	_load_level(active_level + 1)
 
 
+## Resets progress by doing write operation.
+## This means it create the file automatically if it does not exists.
+## [b]Note:[/b] Restart is required for it to take effect after resetting.
+func reset_progress() -> void:
+	var file := FileAccess.open(DEBUG_PATH if _debug else PATH, FileAccess.WRITE)
+	
+	if file == null:
+		var code := FileAccess.get_open_error()
+		push_error("File access open error : %s (%s)" % [error_string(code), code])
+		OS.alert("File access open error:\n%s (%s)" % [error_string(code), code], "Fatal error")
+		return
+	
+	file.close()
+
+
 ## Helper method to change to main menu.
 func main_menu() -> void:
 	# I think loading screen is unnecessary here so it should be fine.
