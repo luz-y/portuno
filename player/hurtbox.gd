@@ -16,5 +16,5 @@ func _on_body_shape_entered(body_rid: RID, body: Node2D) -> void:
 		if not data.has_custom_data("spike_type"):
 			return
 		
-		if data.get_custom_data("spike_type") == SpikeHandler.SpikeType.STATIC_SPIKE:
+		if data.get_custom_data("spike_type") in [SpikeHandler.SpikeType.STATIC_SPIKE, SpikeHandler.SpikeType.FALLING_SPIKE]:
 			EventBus.player_died.emit()

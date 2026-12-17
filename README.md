@@ -10,7 +10,8 @@ obstacles and spikes.
 
 ## WARNING!
 - Do not put spike tile with spike type "2" (Falling Spike) on the ground 
-as they are meant to be placed on walls and ceiling.
+as they are meant to be placed on walls and ceiling. If you do so then it acts
+like a Static Spike.
 
 ## Note
 - The spike cannon is harmless and player is safe standing inside it.
@@ -23,8 +24,8 @@ retracted state in editor.
 - Loading screen shows up below the level UI for now.
 
 ## To Do
-- Polish main menu
 - Add water mechanic and interaction with water
+- Add audios
 - Add Activator and trigger event mechanic
 
 ### Main Character
