@@ -30,6 +30,10 @@ grow_vertical = 2
 layout_mode = 2
 text = "Paused"
 
+[node name="Resume" type="Button" parent="VBoxContainer" unique_id=1124992329]
+layout_mode = 2
+text = "Resume"
+
 [node name="Restart" type="Button" parent="VBoxContainer" unique_id=946868081]
 layout_mode = 2
 text = "Restart"
@@ -38,5 +42,6 @@ text = "Restart"
 layout_mode = 2
 text = "Back to Menu"
 
+[connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="VBoxContainer/Restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
