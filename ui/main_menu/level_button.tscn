@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://64gpfxi1rg73"]
+
+[node name="LevelButton" type="Button" unique_id=121940094]
+custom_minimum_size = Vector2(32, 32)
+mouse_default_cursor_shape = 8
+disabled = true
