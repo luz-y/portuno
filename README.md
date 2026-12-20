@@ -1,7 +1,7 @@
 Project Codename: portuno  
 Project Owner: Xaverio  
 Date of Creation: 07/11/2026  
-Game Engine/Version: Godot 4.7.stable  
+Game Engine/Version: Godot 4.7.2.stable  
 Project Title: -
 
 # About/Description
@@ -24,6 +24,8 @@ retracted state in editor.
 - Loading screen shows up below the level UI for now.
 
 ## To Do
+- Learn CI/CD and implement
+- Plan paytest and deploy workflow or pipeline
 - Add water mechanic and interaction with water
 - Add audios
 - Add Activator and trigger event mechanic
