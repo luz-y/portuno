@@ -1,6 +1,7 @@
 name: Export Windows Debug
 
-on: workflow_dispatch # For now, manual trigger
+on: 
+  workflow_dispatch: # For now, manual trigger
 
 env:
   GODOT_VERSION: "4.7.2"
