@@ -1,0 +1,36 @@
+name: Export Windows Debug
+
+on: workflow_dispatch # For now, manual trigger
+
+env:
+  GODOT_VERSION: "4.7.2"
+  PRESET_NAME: "Windows Desktop"
+  OUTPUT_DIR: build/windows
+  OUTPUT_FILE: portuno.exe
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone repo to runner
+        uses: actions/checkout@v7
+      - uses: chickensoft-games/setup-godot@2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+      - name: Import
+        run: godot --headless --import
+      - name: Export
+        run: |
+          mkdir -p "$OUTPUT_DIR"
+          godot --headless --export-debug "$PRESET_NAME" "$OUTPUT_DIR/$OUTPUT_FILE"
+      - name: Check output
+        run: |
+          ls -la "$OUTPUT_DIR"
+          test -f "$OUTPUT_DIR/$OUTPUT_FILE"
+      - uses: actions/upload_artifact@v7
+        with:
+          name: portuno-windows
+          path: ${{ env.OUTPUT_DIR }}
+          if-no-files-found: error
