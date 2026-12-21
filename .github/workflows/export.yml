@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Clone repo to runner
         uses: actions/checkout@v7
-      - uses: chickensoft-games/setup-godot@2
+      - uses: chickensoft-games/setup-godot@v2
         with:
           version: ${{ env.GODOT_VERSION }}
           use-dotnet: false
@@ -30,7 +30,7 @@ jobs:
         run: |
           ls -la "$OUTPUT_DIR"
           test -f "$OUTPUT_DIR/$OUTPUT_FILE"
-      - uses: actions/upload_artifact@v7
+      - uses: actions/upload-artifact@v7
         with:
           name: portuno-windows
           path: ${{ env.OUTPUT_DIR }}
