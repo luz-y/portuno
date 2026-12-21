@@ -24,8 +24,7 @@ retracted state in editor.
 - Loading screen shows up below the level UI for now.
 
 ## To Do
-- Learn CI/CD and implement
-- Plan paytest and deploy workflow or pipeline
+- Get people to playtest. Maybe make a google form..?
 - Add water mechanic and interaction with water
 - Add audios
 - Add Activator and trigger event mechanic
