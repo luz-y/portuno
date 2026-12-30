@@ -1,7 +1,9 @@
 name: Export Windows Debug
 
 on: 
-  workflow_dispatch: # For now, manual trigger
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 env:
   GODOT_VERSION: "4.7.2"
