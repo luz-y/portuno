@@ -1,33 +1,19 @@
-Project Codename: portuno  
-Project Owner: Xaverio  
-Date of Creation: 07/11/2026  
-Game Engine/Version: Godot 4.7.2.stable  
-Project Title: -
+# Run
+The project has no release yet. So for now you need matching Godot Engine
+version and import and run it.  
+1. Download Godot Engine v4.7 
+2. Download this repo as zip
+3. Extract it to an empty folder (Extract to "filename" in WinRAR)
+4. Extract the Godot zip file and run the .exe
+5. Import the project by pressing the "Import" button on top section of
+Godot project manager
+6. Find the project folder and select the project.godot file inside and import
+7. Open the project and press Run Project on top right corner (play button icon)
+or press F5 in keyboard.
 
 # About/Description
 Platformer game where a character jumps their way to finish avoiding 
 obstacles and spikes.
-
-## WARNING!
-- Do not put spike tile with spike type "2" (Falling Spike) on the ground 
-as they are meant to be placed on walls and ceiling. If you do so then it acts
-like a Static Spike.
-
-## Note
-- The spike cannon is harmless and player is safe standing inside it.
-- The moving platform is just kinematic TileMapLayer for now.
-- Retractable spike must be placed as individual scene to edit the 
-retracted state in editor.
-- Spike mines sprite is dark for temporary for audio placeholder.
-- Spike mines have CollisionShape2D node only for visual debug.
-- Main menu temporary lacks unlocked levels validation.
-- Loading screen shows up below the level UI for now.
-
-## To Do
-- Get people to playtest. Maybe make a google form..?
-- Add water mechanic and interaction with water
-- Add audios
-- Add Activator and trigger event mechanic
 
 ### Main Character
 Simple mechanic and attributes. They have one life, just move and jump and
@@ -51,26 +37,7 @@ The level will track the state and UI will listen on state changes and behave
 accordingly. Both level scene and main menu will automatically unpause when 
 entering the tree. Finishing the level will automatically pause the game.
 
-### Spike Tiles and Entities
-The numbers represent type ID:  
-1. Static Spike
-2. Falling Spike: Must be placed on walls and ceiling
-3. Homing Spike
-4. "Spike" Mine
-5. Legged Spike
-6. Ghost Spike
-
-The numbers represent spike entities ID:
-(Based on scene collection's scene ID in the TileSet)  
-1. Falling Spike
-2. Retractable Spike
-3. Spike Shooter (Projectile not accessible)
-4. Homing Spike
-5. "Spike" Mine
-6. Legged Spike
-7. Ghost Spike
-
-### Map Features
+### Level Features
 - No slopes
 - One way collision tiles
 - Moving platforms/parts
@@ -142,5 +109,5 @@ everything.
 
 Sir Spiker: The boss. Larger than usual.  
 
-#### Credits
+## Credits
 - 
