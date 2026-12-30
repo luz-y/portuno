@@ -8,7 +8,7 @@ font_color = Color(0, 0, 0, 1)
 [node name="LevelRoot" unique_id=1927226693 instance=ExtResource("1_cj732")]
 
 [node name="Player" parent="." index="0" unique_id=300800492]
-position = Vector2(4304, 400)
+position = Vector2(128, 464)
 
 [node name="Features" parent="." index="1" unique_id=1492257392]
 tile_map_data = PackedByteArray("AABmADkAAAAEAAAAAABmADoAAAAEAAAAAABmADsAAAAEAAAAAABmADwAAAAEAAAAAABnADwAAAAEAAAAAABnADsAAAAEAAAAAABnADoAAAAEAAAAAABnADkAAAAEAAAAAAA=")
@@ -117,7 +117,3 @@ offset_right = 4722.0
 offset_bottom = 1959.0
 text = "Continue and finish the level."
 label_settings = SubResource("LabelSettings_gikue")
-
-[node name="Marker2D" type="Marker2D" parent="." index="5" unique_id=1299757761]
-position = Vector2(128, 464)
-gizmo_extents = 64.0
