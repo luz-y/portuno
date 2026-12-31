@@ -9,9 +9,8 @@ enum State {
 	LOSE,
 }
 
-## Death trigger for player's Y position is larger than this.
-@export var fall_death_trigger : float = 2048.0
 var state : State = State.PLAYING
+var time_passed : float = 0.0
 @onready var player : Node2D = get_tree().get_first_node_in_group(&"player")
 
 
@@ -28,12 +27,8 @@ func _ready() -> void:
 	EventBus.player_died.connect(_set_state.bind(State.LOSE))
 
 
-func _physics_process(_delta: float) -> void:
-	if state != State.PLAYING:
-		return
-	
-	if player.global_position.y >= fall_death_trigger:
-		EventBus.player_died.emit()
+func _process(delta: float) -> void:
+	time_passed += delta
 
 
 func _set_state(new_state: State) -> void:
@@ -44,4 +39,9 @@ func _set_state(new_state: State) -> void:
 	get_tree().paused = state != State.PLAYING
 	if state == State.WIN:
 		Game.complete()
+		var minute := time_passed / 60 as int
+		var seconds := (time_passed as int) % 60
+		var miliseconds := (time_passed * 1000 as int) % 1000
+		print("Time Passed: %s:%s:%s" % [minute, seconds, miliseconds])
+		print("Raw Time: %s" % time_passed)
 	state_changed.emit(state)
