@@ -20,6 +20,7 @@ map to edit the export variables.
 - Game lacks audio.
 
 ## To Do
+- Refine tile set. Find way to avoid accidental putting tiles to wrong layer
 - Make and plan levels and get playtesters
 
 ### Spike Tiles and Entities
