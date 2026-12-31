@@ -24,8 +24,10 @@ consistency.
 ### Level Structure
 LevelRoot (Node)  
 ├─Player (CharacterBody2D scene)  
+│ └─Camera2D
 ├─Features (TileMapLayer)  
 ├─Static (TileMapLayer)  
+├─FallTrigger (TileMapLayer)
 └─UI (CanvasLayer)  
 
 ### Game Flow

@@ -15,14 +15,17 @@ tile_data = PackedInt32Array(0, 0, 0, 983040, 0, 0)
 [sub_resource type="TileMapPattern" id="TileMapPattern_yjskh"]
 tile_data = PackedInt32Array(0, 0, 0, 458752, 0, 0)
 
+[sub_resource type="TileMapPattern" id="TileMapPattern_cdw1j"]
+tile_data = PackedInt32Array(0, 0, 0, 458752, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0, 4, 0, 0, 5, 0, 0, 6, 0, 0, 7, 0, 0, 65543, 0, 0, 131079, 0, 0, 196615, 0, 0, 262151, 0, 0, 327687, 0, 0, 393223, 0, 0, 458759, 0, 0)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6uqi0"]
 resource_name = "level_tiles"
 texture = ExtResource("1_4675c")
 texture_region_size = Vector2i(32, 32)
-0:0/next_alternative_id = 2
+0:0/next_alternative_id = 3
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
-1:0/next_alternative_id = 8
+1:0/next_alternative_id = 9
 1:0/0 = 0
 1:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 16, -8, 16)
 1:0/0/custom_data_0 = 1
@@ -89,3 +92,4 @@ sources/0 = SubResource("TileSetAtlasSource_6uqi0")
 sources/1 = SubResource("TileSetScenesCollectionSource_ppyta")
 pattern_0 = SubResource("TileMapPattern_uemw5")
 pattern_1 = SubResource("TileMapPattern_yjskh")
+pattern_2 = SubResource("TileMapPattern_cdw1j")
