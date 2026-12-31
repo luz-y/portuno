@@ -24,8 +24,10 @@ consistency.
 ### Level Structure
 LevelRoot (Node)  
 ├─Player (CharacterBody2D scene)  
+│ └─Camera2D
 ├─Features (TileMapLayer)  
 ├─Static (TileMapLayer)  
+├─FallTrigger (TileMapLayer)
 └─UI (CanvasLayer)  
 
 ### Game Flow
@@ -43,7 +45,6 @@ entering the tree. Finishing the level will automatically pause the game.
 - Moving platforms/parts
 - Jump Pad
 - Water
-- Lever/Activator
 
 One way collision tile is just basic one way tile. Player can press
 down key to descent. The key can cancel coyote time and falls instantly
@@ -58,8 +59,6 @@ do not require tile map complex operation in the said entities code.
 
 Water is a tile that allows swimming (switches movement mode) for player. 
 Kills any spike. 
-
-Lever/Activator is a simple scene that triggers an action on a map.
 
 ### Spikes
 Responsible for level hazard and killing the player. The killing code is
@@ -78,20 +77,17 @@ Spike enemy ideas:
 Static Spike: Normal spike. Part of the tiles. Lives in Spikes TileMapLayer.  
 
 Falling Spike: A spike that falls to the ground. Triggered when player's upward
-raycast hits them. Placed on walls or ceiling to work. Not functioning once it hits a ground.  
+raycast hits them. Placed on walls or ceiling to work.  
 
-Retractable Spike: Periodically retracts and protracts from surface. The duration for both 
-retracting and protracting are strictly a second using a singleton Timer node. 
-This is to prevent desyncronization when some spikes have different duration and timing due to
-floating point error and other quirks. The state of the spike is editable and compatible 
-with moving platform. Collision is always active and when protracting, it checks whether player is 
-inside it hitbox during retracted stage and has not left yet. 
-Kills if do when its protracting.  
+Retractable Spike: Periodically retracts and extends. Operates on a tick system 
+using a Timer singleton. The animation is purely visual and the kill check is 
+instant. When the moment it extends, it will check if the player is in its 
+hitbox and kills it if yes. Retraction and extension durations are configurable.
 
-Spike Shooter: A static cannon that shoots spikes. Both projectile speed and
-rate of fire are fixed. Fires 1 per second with projectile travels ~250px/s.
+Spike Shooter: A static cannon that shoots spikes. By itself it is harmless, 
+the projectile is not. Rate of fire and projectile speed are configurable.
 
-Homing Spike: A proximity triggered spike. Fixed rotation speed and acceleration. 
+Homing Spike: A proximity triggered spike. Fixed rotation speed and fly speed. 
 Will home towards player and destroys itself upon contact on any objects that are not
 spikes.  
 

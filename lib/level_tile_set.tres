@@ -9,14 +9,32 @@
 [ext_resource type="PackedScene" uid="uid://sexn056pcak5" path="res://spikes/legged_spike/legged_spike.tscn" id="7_hqod0"]
 [ext_resource type="PackedScene" uid="uid://drkdce6hvnit7" path="res://spikes/ghost_spike/ghost_spike.tscn" id="8_uemw5"]
 
+[sub_resource type="TileMapPattern" id="TileMapPattern_uemw5"]
+tile_data = PackedInt32Array(0, 0, 0, 983040, 0, 0)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_yjskh"]
+tile_data = PackedInt32Array(0, 0, 0, 458752, 0, 0)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_cdw1j"]
+tile_data = PackedInt32Array(0, 0, 0, 458752, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0, 4, 0, 0, 5, 0, 0, 6, 0, 0, 7, 0, 0, 65543, 0, 0, 131079, 0, 0, 196615, 0, 0, 262151, 0, 0, 327687, 0, 0, 393223, 0, 0, 458759, 0, 0)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_mf0yb"]
+tile_data = PackedInt32Array(0, 0, 0, 196608, 0, 0)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_paexp"]
+tile_data = PackedInt32Array(0, 0, 0, 131072, 0, 0)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_uyddo"]
+tile_data = PackedInt32Array(0, 0, 0, 65536, 0, 0, 131072, 0, 0, 196608, 0, 0, 196609, 0, 0, 196610, 0, 0, 3, 0, 805306368, 196611, 0, 805306368)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6uqi0"]
 resource_name = "level_tiles"
 texture = ExtResource("1_4675c")
 texture_region_size = Vector2i(32, 32)
-0:0/next_alternative_id = 2
+0:0/next_alternative_id = 3
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
-1:0/next_alternative_id = 8
+1:0/next_alternative_id = 9
 1:0/0 = 0
 1:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 16, -8, 16)
 1:0/0/custom_data_0 = 1
@@ -37,6 +55,7 @@ texture_region_size = Vector2i(32, 32)
 1:0/5/physics_layer_3/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 1:0/5/custom_data_0 = 6
 2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 2:0/0/physics_layer_2/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 3:0/0 = 0
 3:0/0/physics_layer_4/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 0, -16, 0)
@@ -45,6 +64,10 @@ texture_region_size = Vector2i(32, 32)
 4:0/0 = 0
 4:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 4:0/0/custom_data_1 = true
+5:0/0 = 0
+5:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+5:0/0/custom_data_0 = 1
+6:0/0 = 0
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ppyta"]
 resource_name = "spike_entities"
@@ -62,7 +85,7 @@ physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 physics_layer_1/collision_layer = 4
 physics_layer_1/collision_mask = 0
-physics_layer_2/collision_layer = 17
+physics_layer_2/collision_layer = 16
 physics_layer_2/collision_mask = 0
 physics_layer_3/collision_layer = 32
 physics_layer_3/collision_mask = 0
@@ -76,3 +99,9 @@ custom_data_layer_1/name = "win"
 custom_data_layer_1/type = 1
 sources/0 = SubResource("TileSetAtlasSource_6uqi0")
 sources/1 = SubResource("TileSetScenesCollectionSource_ppyta")
+pattern_0 = SubResource("TileMapPattern_uemw5")
+pattern_1 = SubResource("TileMapPattern_yjskh")
+pattern_2 = SubResource("TileMapPattern_cdw1j")
+pattern_3 = SubResource("TileMapPattern_mf0yb")
+pattern_4 = SubResource("TileMapPattern_paexp")
+pattern_5 = SubResource("TileMapPattern_uyddo")
