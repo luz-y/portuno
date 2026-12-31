@@ -9,6 +9,12 @@
 [ext_resource type="PackedScene" uid="uid://sexn056pcak5" path="res://spikes/legged_spike/legged_spike.tscn" id="7_hqod0"]
 [ext_resource type="PackedScene" uid="uid://drkdce6hvnit7" path="res://spikes/ghost_spike/ghost_spike.tscn" id="8_uemw5"]
 
+[sub_resource type="TileMapPattern" id="TileMapPattern_uemw5"]
+tile_data = PackedInt32Array(0, 0, 0, 983040, 0, 0)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_yjskh"]
+tile_data = PackedInt32Array(0, 0, 0, 458752, 0, 0)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6uqi0"]
 resource_name = "level_tiles"
 texture = ExtResource("1_4675c")
@@ -61,19 +67,6 @@ scenes/5/scene = ExtResource("6_kqyiy")
 scenes/6/scene = ExtResource("7_hqod0")
 scenes/7/scene = ExtResource("8_uemw5")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uemw5"]
-resource_name = "static"
-texture = ExtResource("1_4675c")
-texture_region_size = Vector2i(32, 32)
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-6:0/0 = 0
-
 [resource]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
@@ -94,4 +87,5 @@ custom_data_layer_1/name = "win"
 custom_data_layer_1/type = 1
 sources/0 = SubResource("TileSetAtlasSource_6uqi0")
 sources/1 = SubResource("TileSetScenesCollectionSource_ppyta")
-sources/2 = SubResource("TileSetAtlasSource_uemw5")
+pattern_0 = SubResource("TileMapPattern_uemw5")
+pattern_1 = SubResource("TileMapPattern_yjskh")
