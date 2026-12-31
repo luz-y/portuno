@@ -40,3 +40,23 @@ The numbers represent spike entities ID:
 5. "Spike" Mine
 6. Legged Spike
 7. Ghost Spike
+
+### Level Plan
+- 1: Basic movement and coyote time explain
+- 2-4: Hazard like falling to void and Static Spike
+- 5-7: Slabs and Jump pads
+- 8-10: Falling Spike
+- 11-13: Moving Parts
+- 14-16: Retractable Spike
+- 17-20: Spike Shooter
+- 20-23: Homing Spike
+- 22-25: "Spike" Mine
+- 26-29: Water
+- 30: Water disappear
+- 31-33: Legged Spike
+- 34-35: Water appears
+- 39-40: Ghost Spike
+- 41-44: Subtle Boss hint
+- 45: Half Boss reveal
+- 46-49: Normal with all introduced features
+- 50: Boss fight
