@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://3mt5lpxmpc7u"]
+
+[ext_resource type="TileSet" uid="uid://dgtb8i23rghyv" path="res://lib/special_set.tres" id="1_coq1x"]
+[ext_resource type="Script" uid="uid://d1jgofgv16an1" path="res://scenes/level_root_new/special_layer/special.gd" id="2_1m0wn"]
+
+[node name="Special" type="TileMapLayer" unique_id=1696979929]
+tile_set = ExtResource("1_coq1x")
+physics_quadrant_size = 1
+script = ExtResource("2_1m0wn")
